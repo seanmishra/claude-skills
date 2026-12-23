@@ -32,6 +32,9 @@ A handoff is a short note from this session to the next one. It holds only sessi
 
 6. **Report.** Tell the user what was promoted, what changed in the backlog, what was committed and pushed, and either that `/pickup` resumes from the handoff or that this is a clean point and `/pickup` will offer the backlog.
 
+   In the Claude desktop app (the `mcp__ccd_turn__wrap_up` tool is available), also offer to archive the session. Do this when the steps above are finished, this session's work is committed and pushed (or there was nothing to commit), nothing is still running, and no question is waiting on the user. A handoff file for the next session still counts as finished. If anything is uncommitted, unpushed or unanswered, leave the offer out. To make it, call `wrap_up` with `ask` set to "Archive this session?" and `actions` set to `[{"action": "archive"}]` as the only button, then write the report. If the tool refuses the archive action, call it again with the recap alone. Offer once per session, and archive only when the user clicks. In a terminal, skip this silently.
+   Done when: the user has the report, and the archive button if the session qualifies.
+
 ## Gotchas
 
 - `.scratch/` is gitignored, so the handoff exists on one machine only. Everything that must survive goes through steps 2 and 3.

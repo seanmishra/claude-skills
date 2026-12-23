@@ -23,3 +23,4 @@ argument-hint: "Optional title for this session"
 ## Gotchas
 
 - `.scratch/` is gitignored, so a worktree session has none of its own. Look for the handoff in the main checkout's `.scratch/` (`git worktree list` names it first), and rename it there.
+- A task named in the same message as "pick up" isn't the go-ahead. Run every step, give the full report, and wait before starting the work or renaming the handoff.

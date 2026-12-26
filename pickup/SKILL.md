@@ -4,7 +4,7 @@ description: Resume work from .scratch/handoff.md, or from the backlog when ther
 argument-hint: "Optional title for this session"
 ---
 
-1. **Read the handoff.** Read `.scratch/handoff.md` in the project root. If it is missing, the last session ended at a clean point: read the backlog (the project's own tracker, or `.planning/backlog.md`), offer its top few entries as a starting point, and wait for the user to pick. With no backlog either, tell the user there is nothing to resume and stop. Mention `.scratch/handoff.prev.md` only if the user asks about the last handoff. Steps 3 to 6 apply only when a handoff exists.
+1. **Read the handoff.** Read `.scratch/handoff.md` in the project root. If it is missing, the last session ended at a clean point: read the backlog (the project's own tracker, or `.planning/backlog.md`, or failing those `.scratch/backlog.md`), offer its top few entries as a starting point, and wait for the user to pick. With no backlog either, tell the user there is nothing to resume and stop. Mention `.scratch/handoff.prev.md` only if the user asks about the last handoff. Steps 3 to 6 apply only when a handoff exists.
    Done when: the file is read, or the user has the backlog's top entries, or knows there is nothing to resume.
 
 2. **Title the session.** Rename this session after the work, so the session list doesn't just say "pickup". If the user passed arguments, use them as the title, word for word. If not, write 3 to 6 words that lead with the task, such as "Fix token graph gaps", from the handoff's Goal and first next step, or from the backlog entry once the user picks it. If you have no way to rename the session, put `/rename <title>` on its own line in the report for the user to paste. Retitle once if the user chooses different work and didn't pass a title.
@@ -22,5 +22,5 @@ argument-hint: "Optional title for this session"
 
 ## Gotchas
 
-- `.scratch/` is gitignored, so a worktree session has none of its own. Look for the handoff in the main checkout's `.scratch/` (`git worktree list` names it first), and rename it there.
+- `.scratch/` is gitignored, so a worktree session has none of its own. Look for the handoff and any `.scratch/backlog.md` in the main checkout's `.scratch/` (`git worktree list` names it first), and rename the handoff there.
 - A task named in the same message as "pick up" isn't the go-ahead. Run every step, give the full report, and wait before starting the work or renaming the handoff.
